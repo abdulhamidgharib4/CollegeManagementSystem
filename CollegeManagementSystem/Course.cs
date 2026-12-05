@@ -4,7 +4,10 @@ using System.Text;
 
 namespace CollegeManagementSystem
 {
-    internal class Course
+    public class Course
     {
+
+
+
     }
 }
