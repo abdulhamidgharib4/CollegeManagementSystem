@@ -6,8 +6,5 @@ namespace CollegeManagementSystem
 {
     public class Course
     {
-
-
-
     }
 }

@@ -6,7 +6,7 @@ namespace CollegeManagementSystem
 {
     interface IGradable
     {
-        double AddGrade();
+        void AddGrade(Course course, double grade);
         double CalculateGPA();
     }
 }
