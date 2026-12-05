@@ -6,7 +6,7 @@ namespace CollegeManagementSystem
 {
     public class TeachingAssistant : Employee 
     {
-        public TeachingAssistant(int id, string name, int age) : base(id, name, age)
+        public TeachingAssistant(int id, string name, int age, double baseSalary) : base(id, name, age, baseSalary)
         {
         }
 
@@ -14,5 +14,13 @@ namespace CollegeManagementSystem
         {
             throw new NotImplementedException();
         }
+
+        public override double CalculateSalary(int nocourses)
+        {
+            return BaseSalary + (nocourses * 500);
+        }
+
+
+
     }
 }

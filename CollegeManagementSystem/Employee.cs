@@ -8,10 +8,12 @@ namespace CollegeManagementSystem
     {
 
         private double _baseSalary;
-        
-        public double BaseSalary {
+
+        public double BaseSalary
+        {
             get { return _baseSalary; }
-            set {
+            set
+            {
                 if (value <= 0)
                 {
                     throw new ArgumentException("Base salary must be a positive integer.");
@@ -22,15 +24,18 @@ namespace CollegeManagementSystem
                 }
             }
         }
-        
 
-        protected Employee(int id, string name, int age) : base(id, name, age)
+
+        protected Employee(int id, string name, int age, double baseSalary) : base(id, name, age)
         {
+            BaseSalary = baseSalary;
         }
 
-        public double CalculateSalary()
+
+
+        public virtual double CalculateSalary(int nocourses)
         {
-            throw new NotImplementedException();
+            return BaseSalary + (nocourses * 1000);
         }
     }
 }
