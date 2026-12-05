@@ -52,7 +52,15 @@ namespace CollegeManagementSystem
 
         public void AddGrade(Course course, double grade)
         {
-            throw new NotImplementedException();
+            if (course == null)
+                throw new ArgumentNullException(nameof(course), "Course cannot be null.");
+            if (grade < 0 || grade > 100)
+                throw new ArgumentOutOfRangeException(nameof(grade), "Grade must be between 0 and 100.");
+            if (!RegisteredCourses.Contains(course))
+                throw new InvalidOperationException("Cannot add grade for a course that is not registered.");
+            if (Grades.ContainsKey(course))
+                throw new InvalidOperationException("Grade for this course has already been added.");
+            Grades.Add(course, grade);
         }
 
         public double CalculateGPA()
@@ -73,6 +81,20 @@ namespace CollegeManagementSystem
             foreach (var course in RegisteredCourses)
             {
                 Console.WriteLine($"- {course}");
+            }
+        }
+
+        public void RegisterCourse(Course course)
+        {
+            if (course == null)
+                throw new ArgumentNullException(nameof(course), "Course cannot be null.");
+            if (!RegisteredCourses.Contains(course))
+            {
+                RegisteredCourses.Add(course);
+            }
+            else
+            {
+                throw new InvalidOperationException("Course is already registered.");
             }
         }
     }
