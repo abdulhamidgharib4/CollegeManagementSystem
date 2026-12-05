@@ -4,7 +4,15 @@ using System.Text;
 
 namespace CollegeManagementSystem
 {
-    internal class Employee
+    public abstract class Employee : Person, IPayable
     {
+        protected Employee(int id, string name, int age) : base(id, name, age)
+        {
+        }
+
+        public double CalculateSalary()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
