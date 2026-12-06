@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Numerics;
 using System.Text;
 
 namespace CollegeManagementSystem
@@ -65,7 +66,19 @@ namespace CollegeManagementSystem
 
         public double CalculateGPA()
         {
-            throw new NotImplementedException();
+            int totalCredits = 0;
+
+            double totalGradePoints = 0;
+            foreach (var kvp in Grades)
+            {
+                totalGradePoints += kvp.Value * kvp.Key.CreditHours;
+                totalCredits += kvp.Key.CreditHours;
+            }
+
+
+            if (totalCredits == 0)
+                return 0;
+            return (totalGradePoints / totalCredits)*.04;
         }
 
         public override string GetRole()
