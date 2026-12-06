@@ -4,10 +4,10 @@ using System.Text;
 
 namespace CollegeManagementSystem
 {
-
+    
     interface IPayable
     {
-       double CalculateSalary(int nocourses);
+       double CalculateSalary();
     }
 }
  

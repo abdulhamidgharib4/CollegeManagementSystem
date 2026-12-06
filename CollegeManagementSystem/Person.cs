@@ -71,7 +71,7 @@ namespace CollegeManagementSystem
 
         public abstract string GetRole();
         
-
+        
 
     }
 }

@@ -6,6 +6,7 @@ namespace CollegeManagementSystem
 {
     public abstract class Employee : Person, IPayable
     {
+        
 
         private double _baseSalary;
 
@@ -33,9 +34,9 @@ namespace CollegeManagementSystem
 
 
 
-        public virtual double CalculateSalary(int nocourses)
+        public virtual double CalculateSalary()
         {
-            return BaseSalary + (nocourses * 1000);
+            return BaseSalary ;
         }
     }
 }
