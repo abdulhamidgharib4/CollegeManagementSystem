@@ -16,7 +16,7 @@ namespace CollegeManagementSystem
 
         public Instructor(int id, string name, int age, double baseSalary) : base(id, name, age, baseSalary)
         {
-            
+             
         }
          public override void DisplayInfo()
         {

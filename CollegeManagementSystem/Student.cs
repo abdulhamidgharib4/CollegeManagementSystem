@@ -85,18 +85,6 @@ namespace CollegeManagementSystem
         {
             return "Student";
         }
-
-        public override void DisplayInfo()
-        {
-            base.DisplayInfo();
-            Console.WriteLine($"Level: {Level}");
-            Console.WriteLine("Registered Courses:");
-            foreach (var course in RegisteredCourses)
-            {
-                Console.WriteLine($"- {course}");
-            }
-        }
-
         public void RegisterCourse(Course course)
         {
             if (course == null)
@@ -110,5 +98,17 @@ namespace CollegeManagementSystem
                 throw new InvalidOperationException("Course is already registered.");
             }
         }
+        public override void DisplayInfo()
+        {
+            base.DisplayInfo();
+            Console.WriteLine($"Level: {Level}");
+            Console.WriteLine("Registered Courses:");
+            foreach (var course in RegisteredCourses)
+            {
+                Console.WriteLine($"- {course.Code} - {course.Name} - {course.CreditHours} Hours");   
+            }
+        }
+
+      
     }
 }
