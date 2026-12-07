@@ -25,6 +25,22 @@
             Course course5 = new Course("Data Structures", "CS105", 2, instructor2);
             #endregion
 
+            #region Assign Courses
+            instructor1.AssignCourse(course1);
+            instructor2.AssignCourse(course2);
+            instructor3.AssignCourse(course3);
+            instructor1.AssignCourse(course4);
+            instructor3.AssignCourse(course5);
+
+            Console.WriteLine();
+
+            ta1.AssignCourse(course1);
+            ta2.AssignCourse(course2);
+            ta3.AssignCourse(course3);
+            ta4.AssignCourse(course4);
+            
+            #endregion
+
             #region CREATE STUDENTS
             Student student1 = new Student(1, "Ahmed", 19, 1);
             Student student2 = new Student(2, "Omar", 20, 2);
@@ -161,11 +177,11 @@
             #endregion
 
             #region SALARY CALCULATION
-
+            Console.WriteLine();
             Console.WriteLine($"{instructor1.Name}: {instructor1.CalculateSalary()}");
             Console.WriteLine($"{instructor2.Name}: {instructor2.CalculateSalary()}");
             Console.WriteLine($"{instructor3.Name}: {instructor3.CalculateSalary()}");
-
+            Console.WriteLine();
             Console.WriteLine($"{ta1.Name}: {ta1.CalculateSalary()}");
             Console.WriteLine($"{ta2.Name}: {ta2.CalculateSalary()}");
             Console.WriteLine($"{ta3.Name}: {ta3.CalculateSalary()}");
